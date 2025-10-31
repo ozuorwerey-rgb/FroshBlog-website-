@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FroshBlog - Home</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Color Palette and Styles -->
+    <style>
+        :root {
+            --color-yellow: #f4e409;
+            --color-gold: #eeba0b;
+            --color-ochre: #c36f09;
+            --color-rust: #a63c06;
+            --color-darkred: #710000;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+        }
+        .bg-yellow { background-color: var(--color-yellow); }
+        .text-yellow { color: var(--color-yellow); }
+        .bg-gold { background-color: var(--color-gold); }
+        .text-gold { color: var(--color-gold); }
+        .bg-ochre { background-color: var(--color-ochre); }
+        .text-ochre { color: var(--color-ochre); }
+        .bg-rust { background-color: var(--color-rust); }
+        .text-rust { color: var(--color-rust); }
+        .bg-darkred { background-color: var(--color-darkred); }
+        .text-darkred { color: var(--color-darkred); }
+        .border-gold { border-color: var(--color-gold); }
+        .border-ochre { border-color: var(--color-ochre); }
+        .page { display: none; }
+        .page.active { display: block; }
+        nav a.active {
+            color: var(--color-yellow);
+            border-bottom: 2px solid var(--color-yellow);
+        }
+        #modal { transition: opacity 0.3s ease; }
+    </style>
+    
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+    <!-- Modal for "Backend Disabled" -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 hidden opacity-0">
+        <div class="bg-gray-800 p-6 rounded-lg shadow-xl max-w-sm w-full text-center">
+            <h3 id="modal-title" class="text-xl font-bold text-yellow mb-2">Feature Disabled</h3>
+            <p id="modal-message" class="text-gray-300">This is a frontend-only demo. Post creation and loading are not active.</p>
+            <button id="modal-close" class="mt-6 bg-rust text-yellow px-4 py-2 rounded-md hover:bg-ochre transition-colors">Got it</button>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="bg-darkred shadow-lg sticky top-0 z-40">
+        <nav class="container mx-auto px-6 py-4 flex flex-col sm:flex-row justify-between items-center">
+            <h1 class="text-3xl font-extrabold text-yellow mb-2 sm:mb-0">
+                FroshBlog
+            </h1>
+            <div class="flex flex-wrap justify-center space-x-4">
+                <a href="#home" class="nav-link text-lg text-gray-200 hover:text-yellow transition-colors duration-300 px-2 py-1">Home</a>
+                <a href="#posts" class="nav-link text-lg text-gray-200 hover:text-yellow transition-colors duration-300 px-2 py-1">Posts</a>
+                <a href="#create-post" class="nav-link text-lg text-gray-200 hover:text-yellow transition-colors duration-300 px-2 py-1">Create Post</a>
+                <a href="#about" class="nav-link text-lg text-gray-200 hover:text-yellow transition-colors duration-300 px-2 py-1">About</a>
+                <a href="#contact" class="nav-link text-lg text-gray-200 hover:text-yellow transition-colors duration-300 px-2 py-1">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto p-4 md:p-8 min-h-[calc(100vh-200px)]">
+
+        <!-- Home Page -->
+        <section id="home-page" class="page active text-center">
+            <div class="bg-gray-800 p-10 rounded-xl shadow-2xl border border-ochre">
+                <h2 class="text-5xl font-bold text-gold mb-6">Welcome to FroshBlog!</h2>
+                <div class="text-lg text-gray-300 mb-8 max-w-3xl mx-auto space-y-4 text-left sm:text-center">
+                    <p>
+                        FROSH BLOG is your one-stop hub for trending stories, celebrity gists, entertainment news, and everything fresh in pop culture. We don’t just report headlines; we bring you the vibe behind them. From viral moments to behind-the-scenes exclusives, FroshBlog keeps you plugged into what’s hot, who’s rising, and what everyone’s talking about.
+                    </p>
+                    <p>
+                        We believe entertainment should be bold, authentic, and fun, just like our readers. That’s why every post on FroshBlog blends accuracy with personality, giving you updates that feel like gist from your closest friend, not boring news from a desk.
+                    </p>
+                </div>
+                <a href="#create-post" class="nav-link-button bg-rust text-yellow text-xl font-bold px-8 py-3 rounded-lg shadow-lg hover:bg-ochre transition-all duration-300 transform hover:scale-105 whitespace-nowrap">
+                    Write Your First Post
+                </a>
+            </div>
+        </section>
+
+        <!-- Posts Page -->
+        <section id="posts-page" class="page">
+            <h2 class="text-4xl font-bold text-gold mb-8 text-center">Latest Posts</h2>
+            <div id="posts-container" class="space-y-6 max-w-3xl mx-auto">
+                <p class="text-center text-gray-400">This is a frontend-only demo. Posts cannot be loaded.</p>
+            </div>
+        </section>
+
+        <!-- Create Post Page -->
+        <section id="create-post-page" class="page">
+            <div class="max-w-2xl mx-auto bg-gray-800 p-8 rounded-xl shadow-2xl border border-ochre">
+                <h2 class="text-4xl font-bold text-gold mb-8 text-center">Create a New Post</h2>
+                <form id="create-post-form">
+                    <div class="mb-6">
+                        <label for="post-title" class="block text-lg font-medium text-gray-300 mb-2">Title</label>
+                        <input type="text" id="post-title" name="title" class="w-full bg-gray-700 border-2 border-gray-600 rounded-lg p-3 text-white focus:outline-none focus:border-gold transition-colors" required>
+                    </div>
+                    <div class="mb-8">
+                        <label for="post-content" class="block text-lg font-medium text-gray-300 mb-2">Content</label>
+                        <textarea id="post-content" name="content" rows="10" class="w-full bg-gray-700 border-2 border-gray-600 rounded-lg p-3 text-white focus:outline-none focus:border-gold transition-colors" required></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="bg-rust text-yellow text-xl font-bold px-8 py-3 rounded-lg shadow-lg hover:bg-ochre transition-all duration-300 transform hover:scale-105">
+                            Publish Post
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about-page" class="page">
+            <div class="max-w-3xl mx-auto bg-gray-800 p-8 rounded-xl shadow-2xl border border-ochre">
+                <h2 class="text-4xl font-bold text-gold mb-6">About FroshBlog</h2>
+                <p class="text-lg text-gray-300 leading-relaxed space-y-4">
+                    FroshBlog is a demonstration of a modern, interactive, and real-time blogging platform. 
+                    It's built entirely within a single HTML file, utilizing TailwindCSS for styling.
+                    <br><br>
+                    The colors (`#f4e409`, `#eeba0b`, `#c36f09`, `#a63c06`, `#710000`) were chosen to create a warm,
+                    vibrant, and energetic feel.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact-page" class="page">
+            <div class="max-w-3xl mx-auto bg-gray-800 p-8 rounded-xl shadow-2xl border border-ochre">
+                <h2 class="text-4xl font-bold text-gold mb-6">Contact Us</h2>
+                <p class="text-lg text-gray-300 leading-relaxed mb-6">
+                 Just a dummy page
+                </p>
+                <div class="space-y-4 text-lg">
+                    <p><strong>Email:</strong> info@froshblog.demo</p>
+                    <p><strong>Phone:</strong> (123) 456-7890</p>
+                    <p><strong>Location:</strong> The Internet</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-darkred text-gray-400 text-center p-6 mt-8 shadow-inner">
+        <p>&copy; 2025 FroshBlog. All rights reserved.</p>
+    </footer>
+
+    <!-- Simple Page Navigation & Modal Script (No Firebase) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('nav a, .nav-link-button');
+            const pages = document.querySelectorAll('.page');
+            const modal = document.getElementById('modal');
+            const modalClose = document.getElementById('modal-close');
+            const postForm = document.getElementById('create-post-form');
+
+            // --- Modal Functions ---
+            function showModal(title, message) {
+                document.getElementById('modal-title').textContent = title;
+                document.getElementById('modal-message').textContent = message;
+                modal.classList.remove('hidden');
+                setTimeout(() => modal.classList.remove('opacity-0'), 10);
+            }
+
+            function hideModal() {
+                modal.classList.add('opacity-0');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+
+            modalClose.addEventListener('click', hideModal);
+
+            // --- Page Navigation ---
+            function showPage(pageId) {
+                pages.forEach(page => {
+                    page.classList.toggle('active', page.id === pageId);
+                });
+                navLinks.forEach(link => {
+                    const linkHash = link.getAttribute('href').substring(1);
+                    const targetPageId = `${linkHash}-page`;
+                    link.classList.toggle('active', targetPageId === pageId);
+                });
+                document.title = `FroshBlog - ${pageId.replace('-page', '')}`;
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = e.currentTarget.getAttribute('href').substring(1);
+                    showPage(`${targetId}-page`);
+                    window.scrollTo(0, 0);
+                });
+            });
+
+            // --- Handle Form Submit (to show message) ---
+            postForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                showModal('Feature Disabled', 'This is a frontend-only demo. Posts cannot be saved.');
+            });
+
+            // Show home page by default
+            const initialPage = window.location.hash ? window.location.hash.substring(1) : 'home';
+            showPage(`${initialPage}-page`);
+        });
+    </script>
+</body>
+</html>
